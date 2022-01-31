@@ -42,7 +42,7 @@ const XVS_DECIMAL = new BigNumber(10).pow(
 );
 const CONVERSION_RATIO_DECIMAL = new BigNumber(10).pow(18);
 
-export default function VrtConversion() {
+export default () => {
   // contract data
   const [redeemableAmount, setRedeemableAmount] = useState(new BigNumber(0));
   const [dailyUtilisation, setDailyUtilisation] = useState(new BigNumber(0));
@@ -192,4 +192,4 @@ export default function VrtConversion() {
       )}
     </MainLayout>
   );
-}
+};
