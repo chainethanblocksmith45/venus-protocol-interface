@@ -24,10 +24,10 @@ const useApproveToken = (
       }),
     {
       ...options,
-      onSuccess: (data, variables, context) => {
+      onSuccess: (...onSuccessParams) => {
         queryClient.invalidateQueries(FunctionKey.GET_VTOKEN_BALANCES_ALL);
         if (options?.onSuccess) {
-          options.onSuccess(data, variables, context);
+          options.onSuccess(...onSuccessParams);
         }
       },
     },
