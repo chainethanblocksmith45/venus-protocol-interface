@@ -1,5 +1,5 @@
 import BigNumber from 'bignumber.js';
-import { formatTokensToReadableValue } from 'utilities';
+import { formatCoinsToReadableValue } from 'utilities';
 
 describe('utilities/formatTokensToReadableValue', () => {
   test('formats longhand value correctly', () => {
