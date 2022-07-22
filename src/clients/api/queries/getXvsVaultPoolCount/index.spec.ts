@@ -1,7 +1,7 @@
 import { TOKENS } from 'constants/tokens';
 import { XvsVault } from 'types/contracts';
 
-import getXvsVaultPoolCount from '.';
+import getXvsVaultPoolsCount, { GetXvsVaultPoolsCountOutput } from '.';
 
 const xvsTokenAddress = TOKENS.xvs.address;
 

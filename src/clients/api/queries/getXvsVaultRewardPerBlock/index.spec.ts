@@ -3,7 +3,7 @@ import BigNumber from 'bignumber.js';
 import { TOKENS } from 'constants/tokens';
 import { XvsVault } from 'types/contracts';
 
-import getXvsVaultRewardPerBlock from '.';
+import getXvsVaultRewardWeiPerBlock from '.';
 
 const xvsTokenAddress = TOKENS.xvs.address;
 
