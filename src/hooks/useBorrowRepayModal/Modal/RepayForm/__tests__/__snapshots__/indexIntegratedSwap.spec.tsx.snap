@@ -2,7 +2,7 @@
 
 exports[`hooks/useBorrowRepayModal/Repay - Feature flag enabled: integratedSwap displays correct swap details 1`] = `
 <div
-  class="css-ohpdi7-Component"
+  class="css-fycvtl-Component"
   data-testid="swap-details"
 >
   <div
@@ -42,7 +42,7 @@ exports[`hooks/useBorrowRepayModal/Repay - Feature flag enabled: integratedSwap 
     </div>
   </div>
   <div
-    class="css-19ex5af-Component"
+    class="css-o3pmhk-Component"
   >
     <div
       class="css-1tz5all-Component"
@@ -59,9 +59,6 @@ exports[`hooks/useBorrowRepayModal/Repay - Feature flag enabled: integratedSwap 
       ≈ 999.9999999999999999 XVS
     </div>
   </div>
-  <hr
-    class="css-rbnh8f-Component"
-  />
 </div>
 `;
 

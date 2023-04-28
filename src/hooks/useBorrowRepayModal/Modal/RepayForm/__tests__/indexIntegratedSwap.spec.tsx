@@ -111,7 +111,7 @@ describe('hooks/useBorrowRepayModal/Repay - Feature flag enabled: integratedSwap
     );
   });
 
-  it('disables form if no amount was entered in input', async () => {
+  it('disables submit button if no amount was entered in input', async () => {
     const { getByText } = renderComponent(
       <Repay asset={fakeAsset} pool={fakePool} onCloseModal={noop} />,
       {

@@ -2,9 +2,11 @@
 import BigNumber from 'bignumber.js';
 import {
   AccountData,
+  Delimiter,
   LabeledInlineContent,
   NoticeWarning,
   SelectTokenTextField,
+  SwapDetails,
   TertiaryButton,
   TokenTextField,
 } from 'components';
@@ -28,7 +30,6 @@ import useGetSwapTokenUserBalances from 'hooks/useGetSwapTokenUserBalances';
 
 import { useStyles as useSharedStyles } from '../styles';
 import SubmitSection from './SubmitSection';
-import SwapDetails from './SwapDetails';
 import calculatePercentageOfUserBorrowBalance from './calculatePercentageOfUserBorrowBalance';
 import { useStyles } from './styles';
 import TEST_IDS from './testIds';
@@ -111,7 +112,7 @@ export const RepayFormUi: React.FC<RepayFormUiProps> = ({
     setFormValues,
   });
 
-  const readablefromTokenUserWalletBalanceTokens = useFormatTokensToReadableValue({
+  const readableFromTokenUserWalletBalanceTokens = useFormatTokensToReadableValue({
     value: fromTokenUserWalletBalanceTokens,
     token: formValues.fromToken,
   });
@@ -185,7 +186,7 @@ export const RepayFormUi: React.FC<RepayFormUiProps> = ({
                 components={{
                   White: <span css={sharedStyles.whiteLabel} />,
                 }}
-                values={{ balance: readablefromTokenUserWalletBalanceTokens }}
+                values={{ balance: readableFromTokenUserWalletBalanceTokens }}
               />
             }
           />
@@ -215,7 +216,7 @@ export const RepayFormUi: React.FC<RepayFormUiProps> = ({
                 components={{
                   White: <span css={sharedStyles.whiteLabel} />,
                 }}
-                values={{ balance: readablefromTokenUserWalletBalanceTokens }}
+                values={{ balance: readableFromTokenUserWalletBalanceTokens }}
               />
             }
           />
@@ -248,9 +249,20 @@ export const RepayFormUi: React.FC<RepayFormUiProps> = ({
             description={t('borrowRepayModal.repay.fullRepaymentWarning')}
           />
         )}
-
-        {swap && <SwapDetails swap={swap} data-testid={TEST_IDS.swapDetails} />}
       </div>
+
+      {swap && (
+        <>
+          <SwapDetails
+            action="repay"
+            swap={swap}
+            data-testid={TEST_IDS.swapDetails}
+            css={sharedStyles.getRow({ isLast: true })}
+          />
+
+          <Delimiter css={sharedStyles.getRow({ isLast: true })} />
+        </>
+      )}
 
       <AccountData
         asset={asset}
