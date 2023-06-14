@@ -10,9 +10,6 @@ export const useStyles = () => {
       align-items: center;
       margin-bottom: ${theme.spacing(4)};
     `,
-    marketName: css`
-      margin-right: ${theme.spacing(3)};
-    `,
     summary: css`
       margin-bottom: ${theme.spacing(6)};
 
