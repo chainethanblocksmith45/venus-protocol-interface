@@ -11,19 +11,18 @@ describe('api/queries/getProposal', () => {
   test('returns proposal', async () => {
     (restService as Vi.Mock).mockImplementationOnce(async () => ({
       status: 200,
-      data: { data: proposalResponse.result[0] },
+      data: proposalResponse.result[0],
     }));
 
     const response = await getProposal({
-      id: 1,
+      proposalId: 1,
+      accountAddress: undefined,
     });
 
     expect(restService).toBeCalledWith({
       endpoint: '/governance/proposals/1',
       method: 'GET',
-      params: {
-        version: 'v2',
-      },
+      next: true,
     });
 
     expect(response).toMatchSnapshot();

@@ -8,21 +8,25 @@ export * from './types';
 
 const getVoters = async ({
   proposalId,
-  filter,
-  limit,
+  address,
+  support,
+  limit = 50,
   offset,
 }: GetVotersInput): Promise<GetVotersOutput> => {
   const response = await restService<GetVotersApiResponse>({
-    endpoint: `/governance/proposals/${proposalId}/voters`,
+    endpoint: '/governance/proposals/votes',
     method: 'GET',
+    next: true,
     params: {
-      filter,
+      support,
+      address,
       limit,
       offset,
+      proposalId,
     },
   });
 
-  const payload = response.data?.data;
+  const payload = response.data;
 
   // @todo Add specific api error handling
   if ('result' in response && response.result === 'error') {
@@ -37,7 +41,7 @@ const getVoters = async ({
     throw new VError({ type: 'unexpected', code: 'somethingWentWrong' });
   }
 
-  return formatToVoters(payload);
+  return formatToVoters({ payload });
 };
 
 export default getVoters;
