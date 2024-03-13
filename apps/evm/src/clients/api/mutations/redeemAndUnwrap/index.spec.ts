@@ -2,7 +2,7 @@ import BigNumber from 'bignumber.js';
 
 import fakeContractTransaction from '__mocks__/models/contractTransaction';
 
-import { NativeTokenGateway } from 'libs/contracts';
+import type { NativeTokenGateway } from 'libs/contracts';
 
 import redeemAndUnwrap from '.';
 
@@ -12,10 +12,10 @@ vi.mock('libs/contracts');
 
 describe('redeemAndUnwrap', () => {
   it('returns transaction when request succeeds', async () => {
-    const redeemUnderlyingAndUnwrapMock = vi.fn(() => fakeContractTransaction);
+    const redeemAndUnwrapMock = vi.fn(() => fakeContractTransaction);
 
     const fakeNativeTokenGatewayContract = {
-      redeemUnderlyingAndUnwrap: redeemUnderlyingAndUnwrapMock,
+      redeemAndUnwrap: redeemAndUnwrapMock,
     } as unknown as NativeTokenGateway;
 
     const response = await redeemAndUnwrap({
@@ -25,7 +25,7 @@ describe('redeemAndUnwrap', () => {
 
     expect(response).toBe(fakeContractTransaction);
 
-    expect(redeemUnderlyingAndUnwrapMock).toHaveBeenCalledTimes(1);
-    expect(redeemUnderlyingAndUnwrapMock).toHaveBeenCalledWith(fakeAmountMantissa.toFixed());
+    expect(redeemAndUnwrapMock).toHaveBeenCalledTimes(1);
+    expect(redeemAndUnwrapMock).toHaveBeenCalledWith(fakeAmountMantissa.toFixed());
   });
 });
