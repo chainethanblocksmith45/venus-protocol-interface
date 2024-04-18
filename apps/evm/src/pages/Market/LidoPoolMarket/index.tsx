@@ -7,14 +7,14 @@ import MarketLoader from 'containers/MarketLoader';
 import { Market } from '../Market';
 import MarketOld from '../MarketOld';
 
-const LidoPoolMarket: React.FC = () => {
+const StakedEthPoolMarket: React.FC = () => {
   const { vTokenAddress } = useParams();
-  const { lidoPoolComptrollerContractAddress = '' } = useGetChainMetadata();
+  const { stakedEthPoolComptrollerContractAddress = '' } = useGetChainMetadata();
   const isNewMarketPageEnabled = useIsFeatureEnabled({ name: 'newMarketPage' });
 
   return (
     <MarketLoader
-      poolComptrollerAddress={lidoPoolComptrollerContractAddress}
+      poolComptrollerAddress={stakedEthPoolComptrollerContractAddress}
       vTokenAddress={vTokenAddress}
       isIsolatedPoolMarket
     >
@@ -25,4 +25,4 @@ const LidoPoolMarket: React.FC = () => {
   );
 };
 
-export default LidoPoolMarket;
+export default StakedEthPoolMarket;

@@ -9,12 +9,12 @@ import { CHAIN_METADATA } from 'constants/chainMetadata';
 import { useGetChainMetadata } from 'hooks/useGetChainMetadata';
 import { renderComponent } from 'testUtils/render';
 import { ChainId } from 'types';
-import LidoPoolMarket from '..';
+import StakedEthPoolMarket from '..';
 import TEST_IDS from '../../testIds';
 
 vi.mock('hooks/useGetChainMetadata');
 
-describe('LidoPoolMarket', () => {
+describe('StakedEthPoolMarket', () => {
   beforeEach(() => {
     (useGetChainMetadata as Vi.Mock).mockImplementation(() => CHAIN_METADATA[ChainId.SEPOLIA]);
 
@@ -31,7 +31,7 @@ describe('LidoPoolMarket', () => {
   });
 
   it('renders without crashing', () => {
-    renderComponent(<LidoPoolMarket />, {
+    renderComponent(<StakedEthPoolMarket />, {
       routerInitialEntries: [`/${vXvs.address}`],
       routePath: '/:vTokenAddress',
       chainId: ChainId.SEPOLIA,
@@ -39,7 +39,7 @@ describe('LidoPoolMarket', () => {
   });
 
   it('fetches market details and displays them correctly', async () => {
-    const { getByTestId, queryByTestId } = renderComponent(<LidoPoolMarket />, {
+    const { getByTestId, queryByTestId } = renderComponent(<StakedEthPoolMarket />, {
       routerInitialEntries: [`/${vXvs.address}`],
       routePath: '/:vTokenAddress',
       chainId: ChainId.SEPOLIA,

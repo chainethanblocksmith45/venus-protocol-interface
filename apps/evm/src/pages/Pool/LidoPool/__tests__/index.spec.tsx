@@ -1,9 +1,9 @@
 import { renderComponent } from 'testUtils/render';
 
-import LidoPool from '..';
+import StakedEthPool from '..';
 
-describe('LidoPool', () => {
+describe('StakedEthPool', () => {
   it('renders without crashing', async () => {
-    renderComponent(<LidoPool />);
+    renderComponent(<StakedEthPool />);
   });
 });

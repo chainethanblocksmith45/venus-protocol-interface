@@ -1,10 +1,10 @@
 import { useGetChainMetadata } from 'hooks/useGetChainMetadata';
 import Pool from '..';
 
-const LidoPool: React.FC = () => {
-  const { lidoPoolComptrollerContractAddress = '' } = useGetChainMetadata();
+const StakedEthPool: React.FC = () => {
+  const { stakedEthPoolComptrollerContractAddress = '' } = useGetChainMetadata();
 
-  return <Pool poolComptrollerAddress={lidoPoolComptrollerContractAddress} />;
+  return <Pool poolComptrollerAddress={stakedEthPoolComptrollerContractAddress} />;
 };
 
-export default LidoPool;
+export default StakedEthPool;

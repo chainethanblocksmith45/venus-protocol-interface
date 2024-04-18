@@ -10,12 +10,12 @@ import { useGetChainMetadata } from 'hooks/useGetChainMetadata';
 import { type UseIsFeatureEnabled, useIsFeatureEnabled } from 'hooks/useIsFeatureEnabled';
 import { renderComponent } from 'testUtils/render';
 import { ChainId } from 'types';
-import LidoPoolMarket from '..';
+import StakedEthPoolMarket from '..';
 import TEST_IDS from '../../testIds';
 
 vi.mock('hooks/useGetChainMetadata');
 
-describe('LidoPoolMarket - Feature flag enabled: marketParticipantCounts', () => {
+describe('StakedEthPoolMarket - Feature flag enabled: marketParticipantCounts', () => {
   beforeEach(() => {
     (useGetChainMetadata as Vi.Mock).mockImplementation(() => CHAIN_METADATA[ChainId.SEPOLIA]);
 
@@ -36,7 +36,7 @@ describe('LidoPoolMarket - Feature flag enabled: marketParticipantCounts', () =>
   });
 
   it('fetches market details and displays them correctly', async () => {
-    const { getByTestId, queryByTestId } = renderComponent(<LidoPoolMarket />, {
+    const { getByTestId, queryByTestId } = renderComponent(<StakedEthPoolMarket />, {
       routerInitialEntries: [`/${vXvs.address}`],
       routePath: '/:vTokenAddress',
       chainId: ChainId.SEPOLIA,
